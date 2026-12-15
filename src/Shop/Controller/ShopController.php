@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Shop\Controller;
+
+use App\Shop\{
+    Service\ShopService
+};
+use App\Utils\TemplateInterface;
+use Laminas\Diactoros\Response\HtmlResponse;
+use Psr\Http\{
+    Message\ResponseInterface,
+    Message\ServerRequestInterface,
+    Server\RequestHandlerInterface
+};
+
+class ShopController implements RequestHandlerInterface
+{
+    private readonly ShopService $shopService;
+
+    public function __construct(private readonly TemplateInterface $template)
+    {
+    }
+
+    public function setShopService(ShopService $service): static
+    {
+        $this->shopService = $service;
+        return $this;
+    }
+
+    public function handle(ServerRequestInterface $request): ResponseInterface
+    {
+        $shop = $this->shopService
+            ->fetchShop();
+
+        return new HtmlResponse(
+            $this->template->render('shop.html.twig', ['shop' => $shop]), 
+            200
+        );
+    }
+}

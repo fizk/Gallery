@@ -1,0 +1,114 @@
+{% extends "base.html.twig" %}
+
+
+{% block content %}
+    <style>
+        .artist-exhibition__item {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-700);
+
+            .artist-exhibition__content {
+                align-self: end;
+            }
+            .artist-exhibition__aside {}
+            .artist-exhibition__poster {
+                max-width: 100%;
+            }
+            .artist-exhibition__titles {
+                text-align: end;
+
+                .artist-exhibition__title {
+                    font-size: var(--font-size-200);
+                    margin-inline: var(--space-700);
+                    margin-block: var(--space-300);
+
+                    a {
+                        color: currentColor;
+                        text-decoration: none;
+                    }
+                }
+            }
+            .artist-exhibition__dates {
+                display: flex;
+                font-size: var(--font-size-50);
+                margin-inline-end: var(--space-700);
+                justify-content: flex-end;
+                
+                dt {display: none;}
+            }
+            .artist-exhibition__artists {
+                text-align: end;
+                border-block-start: 1px solid black;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+
+                .artist-exhibition__artist {
+                    font-size: var(--font-size-200);
+                    margin-inline: var(--space-700);
+                    margin-block: var(--space-300);
+
+                    a {
+                        color: currentColor;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    </style>
+    <h1>ARTIST</h1>
+    <article>
+        <h1>{{ artist.fullName }}</h1>
+        <section>{{ artist.biographyIs }}</section>
+        <section>{{ artist.biographyEn }}</section>
+    </article>
+
+    <h2>Shows</h2>
+    {% for exhibition in exhibitions %}
+        <article class="artist-exhibition__item">
+            <aside class="artist-exhibition__aside">
+                {% if exhibition.posters %}
+                    <img  class="artist-exhibition__poster" src="/media/1000x-/{{ random(exhibition.posters).name }}" />
+                {% endif %}
+            </aside>
+            <section class="artist-exhibition__content">
+                <div class="artist-exhibition__titles">
+                    <h2 class="artist-exhibition__title"><a href="/shows/{{exhibition.id}}">{{exhibition.titleIs }}</a></h2>
+                    <h2 class="artist-exhibition__title"><a href="/shows/{{exhibition.id}}">{{exhibition.titleEn }}</a></h2>
+                </div>
+                <ul class="artist-exhibition__artists">
+                    {% for artist in exhibition.artists %}
+                        <li class="artist-exhibition__artist">
+                            <a href="/artists/{{ artist.id }}">{{ artist.fullName }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <dl class="artist-exhibition__dates">
+                    <dt>from</dt>
+                    <dd>{{ exhibition.startDate|date('Y-m-d') }}</dd>
+                    <dt>to</dt>
+                    <dd>{{ exhibition.endDate|date('Y-m-d') }}</dd>
+                </dl>
+            </section>
+        </article>
+    {% endfor %}
+    </article>
+
+    <h2>Shop</h2>
+    {% for item in shop %}
+        <article>
+            {% if item.posters %}
+                <img src="/media/300x-/{{ random(item.posters).name }}" />
+            {% endif %}
+            <a href="/shop/{{item.id}}">{{item.titleIs }} | {{item.titleEn }}</a>
+            <ul>
+                {% for artist in item.artists %}
+                    <li>
+                        <a href="/artists/{{ artist.id }}">{{ artist.fullName }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </article>
+    {% endfor %}
+{% endblock %}

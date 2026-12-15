@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        {% block head %}
+            <link rel="stylesheet" href="/style.css"/>
+            <title>{% block title %}{% endblock %} - My Webpage</title>
+        {% endblock %}
+    </head>
+    <body class="app__body">
+        <header class="app__header">
+            <a href="/">Kling &amp; Bang</a>
+        </header>
+        <nav class="app__nav">
+            <ul class="app__navigation">
+                <li class="app__navigation-item"><a href="/shows">Shows</a></li>
+                <li class="app__navigation-item"><a href="/artists">Artist</a></li>
+                <li class="app__navigation-item"><a href="/shop">Shop</a></li>
+                <li class="app__navigation-item"><a href="/about">About</a></li>
+            </ul>
+        </nav>
+        <main  class="app__content">
+            {% block content %}{% endblock %}
+        </main>
+        <footer  class="app__footer">
+            {% block footer %}
+                {% if session.user.id %}
+                <a href="/logout">logout</a>
+                {% else %}
+                <a href="/login">login</a>
+                {% endif %}
+                &copy; Copyright 2011 by <a href="https://example.com/">you</a>.
+            {% endblock %}
+        </footer>
+    </body>
+</html>

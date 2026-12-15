@@ -1,0 +1,30 @@
+{
+    "name": "root/app",
+    "description": "Gallery applications",
+    "type": "project",
+    "license": "MIT",
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "fizk",
+            "email": "fizk78@gmail.com"
+        }
+    ],
+    "require": {
+        "fizk/library": "^1.4",
+        "twig/twig": "^3.0",
+        "intervention/image": "^4"
+    },
+    "scripts": {
+        "test": "./vendor/bin/phpunit ./test ./auth/test",
+        "coverage": "XDEBUG_MODE=coverage ./vendor/bin/phpunit --colors=always --coverage-filter ./src --coverage-filter ./auth/src --coverage-html ./coverage ./test ./auth/test",
+        "sniff": "./vendor/bin/phpcs --standard=./phpcs.xml ./src ./lib ./auth/src",
+        "fix": "./vendor/bin/phpcbf --standard=./phpcs.xml ./src ./lib ./auth/src",
+        "db-migrate": "./bin/wait-for-it.sh database:5432 -- echo \"Postgres is up up\" && ./bin/db-migrate.php"
+    }
+}

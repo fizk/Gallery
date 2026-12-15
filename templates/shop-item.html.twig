@@ -1,0 +1,38 @@
+{% extends "base.html.twig" %}
+
+
+{% block content %}
+    <article>
+        <ul>
+            {% if shop.posters %}
+                <li><img src="/media/200x200/{{ random(shop.posters).name }}" /></li>
+            {% endif %}
+        </ul>
+
+        <h1>{{ shop.titleIs }}</h1>
+        <h1>{{ shop.titleEn }}</h1>
+        <section>{{ shop.descriptionIs }}</section>
+        <section>{{ shop.descriptionEn }}</section>
+
+        <h2>Artists</h2>
+        <ul>
+            {% for artist in shop.artists %}
+                <li><a href="/artists/{{ artist.id }}">{{ artist.fullName }}</a> </li>
+            {% endfor %}
+        </ul>
+
+        <h2>Media</h2>
+        <ul>
+            {% for media in shop.gallery %}
+                <li>
+                    <img src="/media/100x100/{{ media.name }}" />
+                </li>
+            {% endfor %}
+        </ul>
+        
+        <form method="post">
+            <textarea></textarea>
+            <button>I want to buy</button>
+        </form>
+    </article>
+{% endblock %}

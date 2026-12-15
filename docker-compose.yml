@@ -1,0 +1,96 @@
+services:
+
+    app:
+        container_name: app-dev
+        build:
+            context: .
+            dockerfile: dockerfile
+            args:
+                - ENV=development
+        volumes:
+            - .:/app
+        depends_on:
+            - database
+        env_file:
+            - dev.env
+        ports:
+            - 8080:80
+
+    database:
+        container_name: app-dev-db
+        image: postgres:alpine3.25
+        restart: always
+        ports:
+            - 5432:5432
+        # set shared memory limit when using docker compose
+        shm_size: 128mb
+        # or set shared memory limit when deploy via swarm stack
+        #volumes:
+        #  - type: tmpfs
+        #    target: /dev/shm
+        #    tmpfs:
+        #      size: 134217728 # 128*2^20 bytes = 128Mb
+        env_file:
+            - dev.env
+
+        # container_name: api-dev-db
+        # build:
+        #     context: ./storage
+        #     dockerfile: dockerfile
+        # restart: always
+        # env_file:
+        #     - dev.env
+        # ports:
+        #     - 3306:3306
+        volumes:
+            - database-volume:/var/lib/mysql
+
+    app-test:
+        container_name: app-test
+        build:
+            context: .
+            dockerfile: dockerfile
+            args:
+                - ENV=development
+        volumes:
+            - ./bin:/app/bin
+            - ./config:/app/config
+            - ./src:/app/src
+            - ./test:/app/test
+            - ./coverage:/app/coverage
+            - ./composer.json:/app/composer.json
+            - ./composer.lock:/app/composer.lock
+            # - ./phpcs.xml:/app/phpcs.xml
+            # - ./phpunit.xml:/app/phpunit.xml
+            # - ./.phpunit.result.cache:/app/.phpunit.result.cache
+        depends_on:
+            - database-test
+        environment:
+            - DATABASE_ROOT_PASSWORD=test
+            - DATABASE_USER=test
+            - DATABASE_PASSWORD=test
+            - DATABASE_HOST=database-test
+            - DATABASE_PORT=3306
+            - DATABASE_DATABASE=elding_rvk
+        command: >
+                bash -c "
+                    ./bin/wait-for-it.sh database-test:3306 -- echo \"database up\";
+                    composer dump-autoload; \
+                    composer db-migrate; \
+                    composer test; \
+                    composer sniff;
+                "
+
+    database-test:
+        container_name: app-test-db
+        image: postgres:alpine3.25
+        restart: always
+        # set shared memory limit when using docker compose
+        shm_size: 128mb
+        environment:
+            POSTGRES_DB: test-database
+            POSTGRES_USER: test-user
+            POSTGRES_PASSWORD: test-example
+
+volumes:
+    database-volume:

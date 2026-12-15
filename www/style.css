@@ -1,0 +1,71 @@
+
+
+:root {
+    --font-size-10:   0.79rem;
+    --font-size-50:   0.889rem;
+    --font-size-100:  1rem;
+    --font-size-200:  1.125rem;
+    --font-size-300:  1.266rem;
+    --font-size-400:  1.424rem;
+    --font-size-500:  1.602rem;
+    --font-size-600:  1.802rem;
+    --font-size-700:  2.027rem;
+
+    --space-10:   0.79rem;
+    --space-50:   0.889rem;
+    --space-100:  1rem;
+    --space-200:  1.125rem;
+    --space-300:  1.266rem;
+    --space-400:  1.424rem;
+    --space-500:  1.602rem;
+    --space-600:  1.802rem;
+    --space-700:  2.027rem;
+}
+
+
+body {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+
+h1, h2,h3,h4,h5,h6, strong {
+font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: bold;
+}
+
+
+.app__body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+
+    .app__header {
+        /* background-color: rgb(242, 193, 102); */
+        grid-column: 1 / span 1;
+    }
+    .app__nav {
+        /* background-color: rgb(203, 105, 105); */
+        grid-column: 2 / span 1;
+    }
+    .app__content {
+        /* background-color: rgb(250, 106, 106); */
+        grid-column: 1 / span 2;
+    }
+    .app__footer {
+        /* background-color: rgb(134, 241, 134); */
+        grid-column: 1 / span 2;
+    }
+}
+
+.app__navigation {
+    display: flex;
+    gap: 1rem;
+}
+
+

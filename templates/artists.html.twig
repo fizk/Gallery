@@ -1,0 +1,14 @@
+{% extends "base.html.twig" %}
+
+
+{% block content %}
+    <h1>ARTISTS</h1>
+    <ol>
+        {% for artist in artists %}
+            <li>
+                <a href="/artists/{{ artist.id }}">{{ artist.fullName }}</a>
+            </li>
+        {% endfor %}
+    </ol>
+
+{% endblock %}

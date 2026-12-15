@@ -1,0 +1,43 @@
+{% extends "base.html.twig" %}
+
+
+{% block content %}
+    <h1>EXHIBITION</h1>
+
+    <article>
+        <h3>poster</h3>
+        <ul>
+            {% if exhibition.posters %}
+                <li><img src="/media/1000x-/{{ random(exhibition.posters).name }}" /></li>
+            {% endif %}
+        </ul>
+
+        <h3>artists</h3>
+        <ul>
+            {% for artist in exhibition.artists %}
+                <h1><a href="/artists/{{ artist.id }}">{{ artist.fullName }}</a></h1>
+            {% endfor %}
+        </ul>
+
+        <h1>{{ exhibition.titleIs }}</h1>
+        <h1>{{ exhibition.titleEn }}</h1>
+        
+        <dl>
+            <dt>from</dt>
+            <dd>{{ exhibition.startDate|date('Y-m-d') }}</dd>
+            <dt>to</dt>
+            <dd>{{ exhibition.endDate|date('Y-m-d') }}</dd>
+        </dl>
+        
+        <section>{{ exhibition.descriptionIs }}</section>
+        <section>{{ exhibition.descriptionEn }}</section>
+        
+        <h3>gallery</h3>
+        <ul>
+            {% for media in exhibition.gallery %}
+                <li><img src="/media/300x-/{{ media.name }}" /></li>
+            {% endfor %}
+        </ul>
+    </article>
+
+{% endblock %}

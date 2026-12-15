@@ -1,0 +1,13 @@
+
+
+-- 6. Shop Table
+CREATE TABLE shop (
+    id SERIAL PRIMARY KEY,
+    title_is VARCHAR(255) NOT NULL,
+    title_en VARCHAR(255) NOT NULL,
+    description_is TEXT,
+    description_en TEXT,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
