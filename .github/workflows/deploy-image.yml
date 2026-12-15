@@ -21,7 +21,7 @@ jobs:
 
       - name: Build and push Docker image
         env:
-          REGISTRY: registry.digitalocean.com/{{ secrets.DIGITALOCEAN_REGISTRY_NAME }}
+          REGISTRY: registry.digitalocean.com/kob-registry
           IMAGE_NAME: kob-app
           TAG: ${{ github.sha }}
         run: |
