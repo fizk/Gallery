@@ -1,0 +1,8 @@
+www/media/*.jpg
+www/media/*.jpeg
+www/media/*.png
+www/media/*.webp
+
+vendor
+.cache
+.resource

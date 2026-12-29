@@ -301,3 +301,8 @@ terraform.rc
 .resource
 www/media/*
 !www/media/.gitkeep
+
+*.secrets
+credentials.txt
+act.sh
+kob-keys

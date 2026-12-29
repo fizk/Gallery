@@ -47,7 +47,7 @@ resource "digitalocean_loadbalancer" "loadbalancer" {
     entry_port     = 443
     entry_protocol = "https"
 
-    target_port     = 80
+    target_port     = 8080
     target_protocol = "http"
 
     certificate_name = digitalocean_certificate.domain_cert.name
@@ -57,12 +57,12 @@ resource "digitalocean_loadbalancer" "loadbalancer" {
     entry_port     = 80
     entry_protocol = "http"
 
-    target_port     = 80
+    target_port     = 8080
     target_protocol = "http"
   }
 
   healthcheck {
-    port     = 80
+    port     = 8080
     protocol = "http"
     path     = "/"
   }
@@ -89,7 +89,7 @@ resource "digitalocean_firewall" "firewall" {
   }
   inbound_rule {
     protocol   = "tcp"
-    port_range = "80"
+    port_range = "8080"
     source_load_balancer_uids = [
       digitalocean_loadbalancer.loadbalancer.id
     ]
@@ -119,16 +119,6 @@ resource "digitalocean_firewall" "firewall" {
     destination_addresses = ["0.0.0.0/0", "::/0"]
   }
 }
-
-
-# // - - - - - - - - - - - - - 
-
-
-
-
-
-
-
 
 
 /**
@@ -180,6 +170,17 @@ resource "digitalocean_database_db" "kob_db_database" {
 resource "digitalocean_database_user" "kob_db_user" {
   cluster_id = digitalocean_database_cluster.postgres.id
   name       = "kob-db-user-${var.env}"
+
+  settings {}
+}
+
+# Grant USAGE and CREATE on the public schema so the user can create tables
+resource "postgresql_grant" "app_user_schema_create" {
+  database    = digitalocean_database_db.kob_db_database.name
+  role        = digitalocean_database_user.kob_db_user.name
+  schema      = "public"
+  object_type = "schema"
+  privileges  = ["USAGE", "CREATE"]
 }
 
 /**

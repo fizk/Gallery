@@ -22,7 +22,7 @@ $scriptDirectory = $argv[1] ?? './schema';
 
 $serviceManager = new Container(require './config/service.php');
 
-/** @var PDO */
+/** @var PDO | null */
 $pdo = null;
 
 while($retry > 0) {
@@ -52,6 +52,7 @@ while($retry > 0) {
     } catch (Exception $exception) {
         $retry--;
         echo "Database not ready ($retry tries left)" . PHP_EOL;
+        echo $exception->getMessage() . PHP_EOL;
         sleep($waitInSeconds);
     }
 }

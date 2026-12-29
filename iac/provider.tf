@@ -26,13 +26,27 @@ terraform {
       source  = "hashicorp/random"
       version = "3.7.2"
     }
+    postgresql = {
+      source  = "cyrilgdn/postgresql"
+      version = "~> 1.22"
+    }
   }
 }
-
 
 provider "digitalocean" {
   token = var.access_token
 
   spaces_access_id  = var.spaces_access_id
   spaces_secret_key = var.spaces_secret_key
+}
+
+provider "postgresql" {
+  host            = digitalocean_database_cluster.postgres.host
+  port            = digitalocean_database_cluster.postgres.port
+  database        = digitalocean_database_db.kob_db_database.name
+  username        = digitalocean_database_cluster.postgres.user
+  password        = digitalocean_database_cluster.postgres.password
+  sslmode         = "require" # Change from "require" to "disable"
+  connect_timeout = 15
+  superuser       = false
 }

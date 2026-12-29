@@ -24,7 +24,7 @@ return [
             $user = getenv('DATABASE_USER');
             $pass = getenv('DATABASE_PASSWORD');
 
-            $dsn = "pgsql:host=$host;port=$port;dbname=$db;";
+            $dsn = "pgsql:host=$host;port=$port;dbname=$db";
 
             $options = [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // Throw exceptions on errors

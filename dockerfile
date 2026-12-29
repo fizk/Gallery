@@ -75,10 +75,12 @@ RUN docker-php-ext-install pdo pdo_pgsql; \
     docker-php-ext-install zip; \
     docker-php-ext-configure intl; \
     docker-php-ext-install intl; \
-    docker-php-ext-install sockets;
-
-COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
-RUN install-php-extensions https://github.com/Imagick/imagick/archive/refs/heads/master.tar.gz
+    docker-php-ext-install sockets; \
+    apt-get update && apt-get install -y --no-install-recommends libmagickwand-dev; \
+    mkdir -p /usr/src/php/ext/imagick; \
+    curl -fsSL https://github.com/Imagick/imagick/archive/refs/heads/master.tar.gz | tar xvz -C /usr/src/php/ext/imagick --strip 1; \
+    docker-php-ext-install imagick; \
+    rm -rf /var/lib/apt/lists/* /usr/src/php/ext/imagick;
 
 RUN curl -sS https://getcomposer.org/installer \
     | php -- --install-dir=/usr/local/bin --filename=composer --version=$COMPOSER_VERSION
@@ -96,6 +98,11 @@ RUN if [ "$ENV" = "production" ] ; then \
     composer dump-autoload -o; \
 fi ;
 
+RUN if [ "$ENV" = "production" ] ; then \
+    mkdir /app/.cache; \
+    chown www-data /app/.cache; \
+fi ;
+
 USER www-data
 
 COPY --chown=www-data:www-data bin bin
@@ -103,5 +110,6 @@ COPY --chown=www-data:www-data config config
 COPY --chown=www-data:www-data schema schema
 COPY --chown=www-data:www-data src src
 COPY --chown=www-data:www-data www www
+COPY --chown=www-data:www-data templates templates
 
 CMD ["bash", "-c", "composer db-migrate -- $(pwd)/schema; apache2-foreground"]

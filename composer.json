@@ -21,10 +21,10 @@
         "intervention/image": "^4"
     },
     "scripts": {
-        "test": "./vendor/bin/phpunit ./test ./auth/test",
-        "coverage": "XDEBUG_MODE=coverage ./vendor/bin/phpunit --colors=always --coverage-filter ./src --coverage-filter ./auth/src --coverage-html ./coverage ./test ./auth/test",
-        "sniff": "./vendor/bin/phpcs --standard=./phpcs.xml ./src ./lib ./auth/src",
-        "fix": "./vendor/bin/phpcbf --standard=./phpcs.xml ./src ./lib ./auth/src",
+        "test": "./vendor/bin/phpunit ./tests",
+        "coverage": "XDEBUG_MODE=coverage ./vendor/bin/phpunit --colors=always --coverage-filter ./src --coverage-html ./coverage ./tests",
+        "sniff": "./vendor/bin/phpcs --standard=./phpcs.xml ./src",
+        "fix": "./vendor/bin/phpcbf --standard=./phpcs.xml ./src",
         "db-migrate": "./bin/wait-for-it.sh database:5432 -- echo \"Postgres is up up\" && ./bin/db-migrate.php"
     }
 }

@@ -1,13 +1,16 @@
 
+# - - - [ ENVIRONMENT ] - - - - - - - - 
+
 variable "env" {
   type = string
   default = "dev"
   description = <<EOF
-    The name of the project. This string will be used as a prefix for various services.
-    It is to create a 'namespace' of sort. Each service will have this prefix in their name
-    so there will be no naming conflicts.
+    The environment that th system will run in. This will be used to prefix the names of resources/services
+    as well as being passed to services as a variable
     EOF
 }
+
+# - - - [ ACCESS ] - - - - - - - - - - -
 
 variable "access_token" {
     type = string
@@ -16,10 +19,12 @@ variable "access_token" {
 
 variable "spaces_access_id"  {
     type = string
+    description = "The Access ID for the bucker that holds the State"
 } 
 
 variable "spaces_secret_key" {
   type = string
+  description = "The Secret Key for the bucker that holds the State"
 }
 
 variable "ssh_keys" {
@@ -31,16 +36,12 @@ variable "ssh_keys" {
     SSH into the Droplet that is running the Docker Containers.
     EOF
   default = [ 
-    "25:08:24:05:ac:45:17:ef:7c:81:38:41:c9:29:83:5f"
+    "25:08:24:05:ac:45:17:ef:7c:81:38:41:c9:29:83:5f",
+    "6d:12:8b:3d:24:9a:9f:b4:68:bd:c1:43:79:be:05:eb" # <-- Droplet access key
    ]
 }
 
-
-
-# variable "do_project_id" {
-#   type        = string
-#   description = "This is the ID of the DO project that all resources should live under."
-# }
+# - - - [ DOMAIN / URL ] - - - - - - - - 
 
 variable "root_domain" {
   type        = string
@@ -64,17 +65,7 @@ variable "a_record_domain" {
     EOF
 }
 
-# variable "api_id" {
-#   type = string
-#   description = <<EOF
-#     The ID of the droplet that contains the API. This value is needed to connect the frontend and the backend.
-#     Usually there is another Module that create the Droplet and exposes the ID of the resource.
-#     This ID is then passed to this Module to connect the two together.
-#     EOF
-# }
-
-
-// - - - - - - - - 
+# - - - [ REGION / IMAGE STATS ] - - - - 
 
 variable "region" {
   type = string
@@ -93,13 +84,3 @@ variable "size" {
   default = "s-1vcpu-1gb"
   description = "The size of the Droplet that runs all the Docker Containers."
 }
-
-
-
-# variable "database_resource_name" {
-#   type = string
-#   description = <<EOF
-#     The resource-name of MySQL. MySQL is a shared resource between various environment.
-#     This resource is therefore not created in this Module but just references through this name.
-#     EOF
-# }
