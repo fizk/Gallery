@@ -5,6 +5,7 @@ namespace App\Media\Controller;
 use App\Media\{
     Service\LocalMediaService
 };
+use App\Media\Service\MediaServiceInterface;
 use Laminas\Diactoros\{
     Response\EmptyResponse
 };
@@ -19,9 +20,9 @@ class ImagesController implements RequestHandlerInterface
 {
     use MethodControllerTrait;
 
-    private readonly LocalMediaService $mediaService;
+    private readonly MediaServiceInterface $mediaService;
 
-    public function setMediaService(LocalMediaService $service): static
+    public function setMediaService(MediaServiceInterface $service): static
     {
         $this->mediaService = $service;
         return $this;

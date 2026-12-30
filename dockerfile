@@ -1,7 +1,7 @@
 FROM php:8.6.0-apache-trixie AS dev
 
 ARG ENV=production
-ARG COMPOSER_VERSION=2.8.6
+ARG COMPOSER_VERSION=2.11.4
 ARG XDEBUG_VERSION=3.4.3
 
 ENV ENV=$ENV
@@ -19,8 +19,10 @@ RUN apt-get update; \
         libzip-dev \
         libicu-dev \
         libpq-dev \
+        libonig-dev \
         zip -y; \
         rm -rf /var/lib/apt/lists/*;
+
 
 RUN echo "[PHP]\n\
 memory_limit = 2048M \n\
@@ -75,6 +77,7 @@ RUN docker-php-ext-install pdo pdo_pgsql; \
     docker-php-ext-install zip; \
     docker-php-ext-configure intl; \
     docker-php-ext-install intl; \
+    docker-php-ext-install mbstring; \
     docker-php-ext-install sockets; \
     apt-get update && apt-get install -y --no-install-recommends libmagickwand-dev; \
     mkdir -p /usr/src/php/ext/imagick; \

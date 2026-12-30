@@ -24,7 +24,9 @@
 #   
 #   $BUCKET_KEY
 #   $BUCKET_SECRET
-#   $BUCKET_DOMAIN
+#   $BUCKET_ENDPOINT
+#   $BUCKET_REGION
+#   $BUCKET_NAME
 #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -61,7 +63,9 @@ docker run  -d \
     -e DATABASE_NAME=$DATABASE_NAME \
     -e BUCKET_KEY=$BUCKET_KEY \
     -e BUCKET_SECRET=$BUCKET_SECRET \
-    -e BUCKET_DOMAIN=$BUCKET_DOMAIN \
+    -e BUCKET_ENDPOINT=$BUCKET_ENDPOINT \
+    -e BUCKET_REGION=$BUCKET_REGION \
+    -e BUCKET_NAME=$BUCKET_NAME \
     -p 8080:80 \
     --restart=always \
     $IMAGE_REGISTRY/$IMAGE_NAME:$TAG

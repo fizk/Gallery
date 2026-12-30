@@ -11,6 +11,7 @@ services:
             - .:/app
         depends_on:
             - database
+            - s3mock
         env_file:
             - dev.env
         ports:
@@ -92,5 +93,18 @@ services:
             POSTGRES_USER: test-user
             POSTGRES_PASSWORD: test-example
 
+    s3mock:
+        image: adobe/s3mock:5.2.3
+        ports:
+            - "9090:9090" # HTTP
+            - "9191:9191" # HTTPS
+        environment:
+            - COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS=my-local-bucket
+            - COM_ADOBE_TESTING_S3MOCK_STORE_ROOT=/s3mockroot
+            - COM_ADOBE_TESTING_S3MOCK_STORE_RETAIN_FILES_ON_EXIT=true
+        volumes:
+            - s3-volume:/s3mockroot
+
 volumes:
     database-volume:
+    s3-volume:
