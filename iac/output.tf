@@ -73,7 +73,10 @@ output "bucket_name" {
   value = digitalocean_spaces_bucket.static_assets.name
   description = "The name of the bucket"
 }
-
+output "bucket_domain_name" {
+  value = digitalocean_spaces_bucket.static_assets.bucket_domain_name
+  description = "The FQDN of the bucket (e.g. bucket-name.nyc3.digitaloceanspaces.com)"
+}
 output "bucket_domain_urn" {
   value = digitalocean_spaces_bucket.static_assets.urn
   description = "The uniform resource name for the bucket"

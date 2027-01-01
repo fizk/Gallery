@@ -5,7 +5,11 @@ namespace App;
 use App\Utils\TemplateInterface;
 use PDO;
 use Psr\Container\ContainerInterface;
-use Twig\Environment;
+use Twig\{
+    Environment, 
+    TwigFunction,
+    TwigFilter
+};
 
 return [
     ...require './src/Artist/service.php',
@@ -45,6 +49,15 @@ return [
                     : false
             ]);
             if (getenv('ENV') === 'development' ) $twig->addExtension(new \Twig\Extension\DebugExtension());
+            
+            $twig->addFilter(new \Twig\TwigFilter('media_style', function (string $url, ?string $arg) {
+                $style = match($arg) {
+                    'thumbnail' => '100x-',
+                    default => ''
+                };
+                return "/media/$style/$url";
+            }));
+
             
             if (session_status() === PHP_SESSION_NONE) session_start();
             $twig->addGlobal('session', $_SESSION);

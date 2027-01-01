@@ -10,4 +10,8 @@
 {% block content %}
     <h1>Index</h1>
     <p class="important">Woohoo.</p>
+    {% set url = '1243hundur.jpg' %}
+    
+    <img src="{{ url|media_style('thumbnail') }}" />
+    
 {% endblock %}

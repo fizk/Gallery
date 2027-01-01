@@ -17,25 +17,21 @@ class SpacesMediaService implements MediaServiceInterface
 
     public function getMedia(string $name, ?int $width, ?int $height): mixed
     {
-        try {
-            $result = $this->client->getObject([
-                'Bucket' => $this->buckername,
-                'Key'    => $name,
-            ]);
-    
-            $resource = $result['Body']->detach();
-    
-            $manager = new ImageManager(new Driver());
-            $image = $manager->decodeStream($resource);
+        $result = $this->client->getObject([
+            'Bucket' => $this->buckername,
+            'Key'    => $name,
+        ]);
 
-            if ($width && $height) $image->resize($width, $height);
-            else if ($width && !$height) $image->scale(width: $width);
-            else if (!$width && $height) $image->scale(height: $height);
+        $resource = $result['Body']->detach();
 
-            return $image->encode()->toStream();
-        } catch (Throwable $e) {
-            return null;
-        }
+        $manager = new ImageManager(new Driver());
+        $image = $manager->decodeStream($resource);
+
+        if ($width && $height) $image->resize($width, $height);
+        else if ($width && !$height) $image->scale(width: $width);
+        else if (!$width && $height) $image->scale(height: $height);
+
+        return $image->encode()->toStream();
     }
 
     public function save(mixed $resource, string $name): ?string
@@ -56,7 +52,7 @@ class SpacesMediaService implements MediaServiceInterface
             ]);
         } catch (Throwable $exception) {
             if (is_resource($resource)) fclose($resource);
-            return null;
+            throw $exception;
         }
 
         return $filename;

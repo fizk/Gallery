@@ -33,7 +33,7 @@ return [
             return new SpacesMediaService(new S3Client([
                 'version'                 => 'latest',
                 'region'                  => $BUCKET_REGION,
-                'endpoint'                => $BUCKET_ENDPOINT , // Use 'http://s3mock:9090' inside Docker network
+                'endpoint'                => 'https://' . $BUCKET_ENDPOINT , // Use 'http://s3mock:9090' inside Docker network
                 'use_path_style_endpoint' => true, // Required so the SDK doesn't prepend the bucket to the hostname
                 'credentials'             => [
                     'key'    => $BUCKET_KEY,

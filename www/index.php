@@ -5,19 +5,15 @@ namespace App;
 chdir(dirname(__DIR__));
 include __DIR__ . '/../vendor/autoload.php';
 
-use Api\Event\ServerRequestFailureEvent;
-use Api\Event\ServerRequestSuccessEvent;
 use ErrorException;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Laminas\Diactoros\ServerRequestFactory;
 use Laminas\HttpHandlerRunner\Emitter\SapiEmitter;
-use Api\Http\Response\DuplicateKeyErrorResponse;
+use Laminas\Diactoros\Response\JsonResponse;
 use Lib\SQL\DuplicateKeyException;
 use Library\Container\Container;
-use Library\Http\Response\ServerErrorResponse;
 use Library\Http\ServerFilter\ContentTypeFilter;
 use Library\Router\Router;
-use Psr\EventDispatcher\EventDispatcherInterface;
 
 set_error_handler(function ($severity, $message, $file, $line)
 {
@@ -27,8 +23,10 @@ set_error_handler(function ($severity, $message, $file, $line)
     throw new ErrorException($message, 0, $severity, $file, $line);
 });
 
+/** @var \Psr\Http\Message\ServerRequestInterface | null */
+$request = null;
 $emitter = new SapiEmitter();
-// try {
+try {
     $serviceManager = new Container( require './config/service.php');
     $router = new Router(require './config/router.php');
 
@@ -50,9 +48,6 @@ $emitter = new SapiEmitter();
     foreach($attributes as $key => $value) {
         $request = $request->withAttribute($key, $value);
     }
-
-    /** @var EventDispatcherInterface */
-    // $eventManager = $serviceManager->get(EventDispatcherInterface::class);
 
     $controllerName = $routeMatch->getValue();
 
@@ -77,7 +72,7 @@ $emitter = new SapiEmitter();
         // $eventManager->dispatch(new ServerRequestSuccessEvent($request, $response));
         $emitter->emit($response);
     }
-// }
+}
 // catch(DuplicateKeyException $exception) {
 //     $response = new DuplicateKeyErrorResponse($exception);
 //     /** @var EventDispatcherInterface */
@@ -86,11 +81,16 @@ $emitter = new SapiEmitter();
 //     $emitter->emit($response);
 //     exit;
 // }
-// catch (\Throwable $throwable) {
-//     $response = new ServerErrorResponse($throwable);
-//     /** @var EventDispatcherInterface */
-//     $eventManager = $serviceManager->get(EventDispatcherInterface::class);
-//     $eventManager->dispatch(new ServerRequestFailureEvent($request, $throwable));
-//     $emitter->emit($response);
-//     exit;
-// }
+catch (\Throwable $throwable) {
+    $emitter->emit(
+        new JsonResponse(
+            [
+                $request?->getUri()?->getPath(), 
+                $throwable?->getMessage(),
+                $throwable?->getTraceAsString(),
+            ], 
+            500
+        )
+    );
+    exit;
+}
